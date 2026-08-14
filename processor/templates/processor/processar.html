@@ -1,0 +1,66 @@
+{% extends 'processor/base.html' %}
+
+{% load static %}
+
+{% block css %}
+
+<link rel="stylesheet" href="{% static 'processor/css/processar.css' %}">
+
+<link rel="stylesheet" href="{% static 'processor/css/upload.css' %}">
+
+<link rel="stylesheet" href="{% static 'processor/css/nota.css' %}">
+
+<link rel="stylesheet" href="{% static 'processor/css/emitente.css' %}">
+
+<link rel="stylesheet" href="{% static 'processor/css/queries.css' %}">
+
+{% endblock %}
+
+
+{% block content %}
+
+<form method="post" enctype="multipart/form-data">
+
+    {% csrf_token %}
+
+    {% if erro %}
+        <div class="alert alert-danger mb-4" role="alert">
+            <strong>Erro:</strong> {{ erro }}
+        </div>
+    {% endif %}
+
+    {% include 'processor/components/upload_card.html' %}
+
+    {% include 'processor/components/nota_card.html' %}
+
+    {% include 'processor/components/emitente_card.html' %}
+
+    {% include 'processor/components/queries_card.html' %}
+
+    <div class="d-grid mt-4">
+        <button
+            id="btn-processar"
+            type="submit"
+            class="btn btn-success btn-lg"
+        >
+            <i class="bi bi-gear-fill"></i>
+            PROCESSAR XML
+        </button>
+    </div>
+
+</form>
+
+{% endblock %}
+
+
+{% block js %}
+
+<script src="{% static 'processor/js/processar.js' %}"></script>
+
+<script src="{% static 'processor/js/upload.js' %}"></script>
+
+<script src="{% static 'processor/js/emitente.js' %}"></script>
+
+<script src="{% static 'processor/js/queries.js' %}"></script>
+
+{% endblock %}
