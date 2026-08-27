@@ -40,4 +40,18 @@ ESTADOS_PRESET = {
         "CEP": "86010070",
         "UF": "PR"
     },
+
+    "RJ - Rio de Janeiro": {
+        "CNPJ": "02558157001487",
+        "IE": "77452443",
+        "xNome": "Telefonica Brasil S/A",
+        "xLgr": "Avenida Ayrton Senna, 2200 - Sala 101",
+        "nro": "",
+        "xCpl": "",
+        "xBairro": "Barra da Tijuca",
+        "cMun": "3304557",
+        "xMun": "Rio de Janeiro",
+        "CEP": "22775003",
+        "UF": "RJ"
+    }
 }
