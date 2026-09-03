@@ -162,3 +162,14 @@ class ProcessarXMLForm(forms.Form):
             }
         )
     )
+
+    cobilling = forms.BooleanField(
+        label="Possui consumo cobilling?",
+        required=False,
+        widget=forms.CheckboxInput(
+            attrs={
+                "class": "form-check-input",
+                "id": "id_cobilling"
+            }
+        )
+    )

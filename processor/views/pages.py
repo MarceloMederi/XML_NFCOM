@@ -44,6 +44,7 @@ def processar(request):
                     nf,
                     dados_emit["UF"],
                     dados_emit,
+                    remover_cobilling=form.cleaned_data["cobilling"],
                 )
 
                 return HttpResponse(

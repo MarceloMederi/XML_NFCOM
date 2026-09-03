@@ -5,7 +5,39 @@ from .emit_service import criar_emit
 from processor.utils.xml import indent
 
 
-def processar_xml_arquivo(arquivo, nf, uf, dados_emit):
+def _remover_registros_cobilling(root):
+    """
+    Remove blocos <NFComVivo> cujo billing possua algum
+    <conceitoFaturavel> do tipo REPASSELD (repasse de cobilling).
+    """
+
+    parent_map = {
+        filho: pai
+        for pai in root.iter()
+        for filho in pai
+    }
+
+    for nfcom_vivo in root.findall(".//NFComVivo"):
+
+        billing = nfcom_vivo.find("billing")
+
+        if billing is None:
+            continue
+
+        conceitos = billing.findall(".//conceitoFaturavel")
+
+        tem_repasseld = any(
+            (conceito.text or "").strip().upper().startswith("REPASSELD")
+            for conceito in conceitos
+        )
+
+        if tem_repasseld:
+            pai = parent_map.get(nfcom_vivo)
+            if pai is not None:
+                pai.remove(nfcom_vivo)
+
+
+def processar_xml_arquivo(arquivo, nf, uf, dados_emit, remover_cobilling=False):
     """
     Processa um XML enviado pelo Django e retorna:
 
@@ -80,6 +112,9 @@ def processar_xml_arquivo(arquivo, nf, uf, dados_emit):
 
         idx = list(nfcom_vivo).index(billing)
         nfcom_vivo.insert(idx + 1, inf_sinc)
+
+    if remover_cobilling:
+        _remover_registros_cobilling(root)
 
     indent(root)
 
