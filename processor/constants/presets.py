@@ -1,4 +1,18 @@
 ESTADOS_PRESET = {
+    "Selecione": {
+            "CNPJ": "",
+            "IE": "",
+            "xNome": "",
+            "xLgr": "",
+            "nro": "",
+            "xCpl": "",
+            "xBairro": "",
+            "cMun": "",
+            "xMun": "",
+            "CEP": "",
+            "UF": ""
+    },
+
     "SP - São Paulo": {
         "CNPJ": "02558157000162",
         "IE": "108383949112",
